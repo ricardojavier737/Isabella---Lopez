@@ -1,0 +1,917 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Isabella Lopez · Elite 12-Week Tennis Programme</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,600&family=Montserrat:wght@300;400;500;600;700;800&family=IM+Fell+English:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root {
+  --rg-clay:        #C1440E;
+  --rg-clay-light:  #E8651A;
+  --rg-clay-pale:   #F5D5C0;
+  --wimbledon:      #1A4A2E;
+  --wimbledon-mid:  #2D6B45;
+  --wimbledon-light:#4A8C5E;
+  --cream:          #F8F4EC;
+  --cream-dark:     #EDE8DC;
+  --parchment:      #D9D2C0;
+  --gold:           #B8961C;
+  --gold-light:     #D4AE3A;
+  --gold-pale:      #F0E4B0;
+  --ink:            #1A1410;
+  --ink-mid:        #3A2E24;
+  --ink-light:      #6B5A48;
+  --white:          #FDFBF7;
+  --purple-rg:      #5B2D82;
+  --nav-h:          64px;
+}
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior: smooth; }
+body { background: var(--cream); color: var(--ink); font-family: 'Montserrat', sans-serif; font-weight:400; overflow-x:hidden; }
+
+/* ── STICKY NAV ───────────────────────────────── */
+#site-nav {
+  position: fixed; top:0; left:0; right:0; z-index:1000;
+  height: var(--nav-h);
+  background: rgba(26,74,46,0.97);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(184,150,28,0.25);
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 4vw;
+  transform: translateY(-100%);
+  transition: transform 0.4s cubic-bezier(.16,1,.3,1), box-shadow 0.3s;
+}
+#site-nav.visible { transform: translateY(0); box-shadow: 0 4px 32px rgba(0,0,0,0.25); }
+
+.nav-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 20px; font-weight: 600; color: var(--white);
+  letter-spacing: 1px; white-space: nowrap;
+}
+.nav-name em { font-style:italic; color: var(--gold-light); }
+
+.nav-links {
+  display: flex; align-items: center; gap: 4px;
+  list-style: none;
+}
+.nav-links a {
+  font-size: 9px; font-weight:700; letter-spacing:3px; text-transform:uppercase;
+  color: rgba(253,251,247,0.6); text-decoration:none;
+  padding: 8px 12px; border-radius:2px;
+  transition: color 0.2s, background 0.2s;
+}
+.nav-links a:hover, .nav-links a.active {
+  color: var(--gold-light);
+  background: rgba(184,150,28,0.12);
+}
+
+.nav-actions { display:flex; gap:8px; }
+.nav-btn {
+  font-size: 9px; font-weight:700; letter-spacing:3px; text-transform:uppercase;
+  padding: 8px 16px; border-radius:2px; cursor:pointer;
+  transition: all 0.2s;
+}
+.nav-btn-print {
+  background: transparent;
+  border: 1px solid rgba(184,150,28,0.4);
+  color: var(--gold-light);
+}
+.nav-btn-print:hover { background: rgba(184,150,28,0.12); }
+
+/* Progress toggle button */
+.nav-btn-tracker {
+  background: var(--rg-clay);
+  border: 1px solid var(--rg-clay);
+  color: var(--white);
+}
+.nav-btn-tracker:hover { background: var(--rg-clay-light); }
+
+/* Hamburger for mobile */
+.nav-hamburger {
+  display: none;
+  flex-direction: column; gap:5px; cursor:pointer;
+  padding:4px; background:none; border:none;
+}
+.nav-hamburger span { display:block; width:22px; height:1px; background:var(--gold-light); transition:all 0.3s; }
+
+/* ── PROGRESS TRACKER PANEL ───────────────────── */
+#tracker-panel {
+  position: fixed; top:0; right:0; bottom:0; z-index:999;
+  width: 340px;
+  background: var(--white);
+  border-left: 1px solid var(--cream-dark);
+  box-shadow: -8px 0 40px rgba(26,20,16,0.15);
+  transform: translateX(100%);
+  transition: transform 0.4s cubic-bezier(.16,1,.3,1);
+  overflow-y: auto;
+  padding-top: var(--nav-h);
+}
+#tracker-panel.open { transform: translateX(0); }
+
+.tracker-inner { padding: 32px 28px 48px; }
+.tracker-head {
+  display:flex; align-items:center; justify-content:space-between;
+  margin-bottom: 24px; padding-bottom:20px;
+  border-bottom: 1px solid var(--cream-dark);
+}
+.tracker-title {
+  font-family:'Cormorant Garamond',serif;
+  font-size:22px; font-weight:600; color:var(--ink);
+}
+.tracker-close {
+  width:32px; height:32px; border-radius:50%;
+  background:var(--cream); border: 1px solid var(--cream-dark);
+  cursor:pointer; display:flex; align-items:center; justify-content:center;
+  font-size:16px; color:var(--ink-light); transition: background 0.2s;
+}
+.tracker-close:hover { background:var(--cream-dark); }
+
+.tracker-progress-bar-wrap {
+  background: var(--cream-dark);
+  border-radius:99px; height:6px; overflow:hidden; margin-bottom:8px;
+}
+.tracker-progress-bar {
+  height:100%;
+  background: linear-gradient(90deg, var(--wimbledon-mid), var(--rg-clay));
+  border-radius:99px;
+  transition: width 0.5s ease;
+}
+.tracker-progress-label {
+  font-size:10px; font-weight:700; letter-spacing:2px; text-transform:uppercase;
+  color:var(--ink-light); margin-bottom:24px;
+}
+
+.tracker-phase-label {
+  font-size:9px; font-weight:700; letter-spacing:4px; text-transform:uppercase;
+  color:var(--gold); margin:20px 0 10px;
+}
+.tracker-week-row {
+  display:flex; align-items:center; gap:12px;
+  padding:10px 0; border-bottom:1px solid rgba(26,20,16,0.05);
+  cursor:pointer;
+}
+.tracker-week-row:last-child { border-bottom:none; }
+.tracker-check {
+  width:20px; height:20px; border-radius:50%; flex-shrink:0;
+  border:2px solid var(--parchment);
+  display:flex; align-items:center; justify-content:center;
+  transition: all 0.2s; font-size:10px;
+}
+.tracker-week-row.done .tracker-check {
+  background:var(--wimbledon-mid); border-color:var(--wimbledon-mid); color:white;
+}
+.tracker-week-title {
+  font-size:13px; color:var(--ink-mid); font-weight:300; flex:1;
+}
+.tracker-week-row.done .tracker-week-title { color:var(--ink-light); text-decoration:line-through; }
+.tracker-week-num-sm {
+  font-size:9px; font-weight:700; letter-spacing:2px; text-transform:uppercase;
+  color:var(--parchment);
+}
+
+.tracker-reset {
+  margin-top:28px; padding:12px 0; width:100%;
+  background:transparent; border:1px solid var(--cream-dark);
+  color:var(--ink-light); cursor:pointer;
+  font-size:9px; font-weight:700; letter-spacing:3px; text-transform:uppercase;
+  border-radius:2px; transition: all 0.2s;
+}
+.tracker-reset:hover { border-color:var(--rg-clay); color:var(--rg-clay); }
+
+/* ── COVER ────────────────────────────────────── */
+.cover {
+  min-height: 100vh; background: var(--wimbledon);
+  position:relative; display:flex; flex-direction:column;
+  justify-content:center; align-items:center;
+  text-align:center; padding:80px 40px; overflow:hidden;
+}
+.cover::before {
+  content:''; position:absolute; inset:0;
+  background: repeating-linear-gradient(175deg,transparent 0px,transparent 18px,rgba(255,255,255,0.025) 18px,rgba(255,255,255,0.025) 20px);
+}
+.cover::after {
+  content:''; position:absolute; inset:0;
+  background:
+    linear-gradient(to bottom, transparent 30%, rgba(255,255,255,0.03) 50%, transparent 70%),
+    linear-gradient(to right, transparent 15%, rgba(255,255,255,0.04) 15.5%, transparent 16%,
+                              transparent 84%, rgba(255,255,255,0.04) 84.5%, transparent 85%);
+}
+.cover-inner { position:relative; z-index:2; max-width:900px; }
+.cover-crest {
+  display:flex; align-items:center; justify-content:center; gap:18px;
+  margin-bottom:56px; opacity:0;
+  animation: gracefulIn 1.2s cubic-bezier(.16,1,.3,1) forwards 0.3s;
+}
+.crest-line { height:1px; width:80px; background:linear-gradient(to right,transparent,var(--gold)); }
+.crest-line.right { background:linear-gradient(to left,transparent,var(--gold)); }
+.crest-text { font-size:10px; font-weight:600; letter-spacing:5px; color:var(--gold-light); text-transform:uppercase; }
+.cover-name {
+  font-family:'Cormorant Garamond',serif; font-size:clamp(56px,9vw,110px);
+  font-weight:300; color:var(--white); line-height:0.95; letter-spacing:-1px;
+  opacity:0; animation: gracefulIn 1.4s cubic-bezier(.16,1,.3,1) forwards 0.5s;
+}
+.cover-name em { font-style:italic; color:var(--gold-light); display:block; }
+.cover-divider {
+  display:flex; align-items:center; justify-content:center; gap:20px;
+  margin:36px 0; opacity:0;
+  animation: gracefulIn 1.2s cubic-bezier(.16,1,.3,1) forwards 0.8s;
+}
+.divider-ornament { width:120px; height:1px; background:linear-gradient(to right,transparent,var(--gold-light)); }
+.divider-ornament.r { background:linear-gradient(to left,transparent,var(--gold-light)); }
+.divider-diamond { width:6px; height:6px; background:var(--gold-light); transform:rotate(45deg); }
+.cover-subtitle {
+  font-family:'Cormorant Garamond',serif; font-size:clamp(18px,2.5vw,26px);
+  font-weight:300; font-style:italic; color:rgba(253,251,247,0.75); letter-spacing:1px;
+  opacity:0; animation: gracefulIn 1.2s cubic-bezier(.16,1,.3,1) forwards 1.0s;
+}
+.cover-stats-row {
+  display:flex; justify-content:center; gap:0; margin-top:64px;
+  border:1px solid rgba(184,150,28,0.3); border-radius:2px; overflow:hidden;
+  opacity:0; animation: gracefulIn 1.2s cubic-bezier(.16,1,.3,1) forwards 1.2s;
+}
+.cover-stat { flex:1; padding:24px 32px; border-right:1px solid rgba(184,150,28,0.2); text-align:center; }
+.cover-stat:last-child { border-right:none; }
+.cover-stat-n { font-family:'Cormorant Garamond',serif; font-size:42px; font-weight:600; color:var(--gold-light); display:block; line-height:1; }
+.cover-stat-l { font-size:9px; font-weight:600; letter-spacing:3px; color:rgba(253,251,247,0.5); text-transform:uppercase; display:block; margin-top:6px; }
+.cover-badge {
+  margin-top:56px; display:inline-flex; align-items:center; gap:12px;
+  padding:12px 24px; border:1px solid rgba(184,150,28,0.4); border-radius:1px;
+  opacity:0; animation: gracefulIn 1.2s cubic-bezier(.16,1,.3,1) forwards 1.4s;
+}
+.cover-badge span { font-size:9px; font-weight:700; letter-spacing:4px; color:var(--gold-light); text-transform:uppercase; }
+.badge-dot { width:4px; height:4px; border-radius:50%; background:var(--rg-clay); }
+.cover-scroll-cue {
+  position:absolute; bottom:32px; left:50%; transform:translateX(-50%);
+  display:flex; flex-direction:column; align-items:center; gap:8px;
+  opacity:0; animation: gracefulIn 1s ease forwards 2s;
+  z-index:2; cursor:pointer;
+}
+.scroll-cue-text { font-size:8px; font-weight:700; letter-spacing:4px; text-transform:uppercase; color:rgba(253,251,247,0.4); }
+.scroll-cue-arrow { width:1px; height:32px; background:linear-gradient(to bottom,rgba(184,150,28,0.5),transparent); }
+@keyframes gracefulIn { from{opacity:0;transform:translateY(24px)} to{opacity:1;transform:translateY(0)} }
+
+/* ── SECTION WRAPPERS ─────────────────────────── */
+.section { padding:80px 6vw; }
+.section-cream { background:var(--cream); }
+.section-white { background:var(--white); }
+.section-dark  { background:var(--wimbledon); }
+.section-eyebrow { display:flex; align-items:center; gap:16px; margin-bottom:14px; }
+.eyebrow-line { width:32px; height:1px; background:var(--gold); }
+.eyebrow-text { font-size:9px; font-weight:700; letter-spacing:4px; color:var(--gold); text-transform:uppercase; }
+.section-heading { font-family:'Cormorant Garamond',serif; font-size:clamp(36px,5vw,64px); font-weight:600; line-height:1.05; color:var(--ink); }
+.section-heading.light { color:var(--white); }
+.section-heading em { font-style:italic; color:var(--rg-clay); }
+.section-heading.light em { color:var(--gold-light); }
+.section-body { font-size:15px; font-weight:300; line-height:1.8; color:var(--ink-light); max-width:660px; margin-top:20px; }
+.section-body.light { color:rgba(253,251,247,0.7); }
+
+/* ── PHILOSOPHY ───────────────────────────────── */
+.philosophy-layout { display:grid; grid-template-columns:1fr 1fr; gap:80px; align-items:start; max-width:1200px; margin:0 auto; }
+.pillars-grid { display:grid; grid-template-columns:1fr 1fr; gap:1px; background:var(--parchment); border:1px solid var(--parchment); margin-top:8px; }
+.pillar { background:var(--cream); padding:24px; }
+.pillar-num { font-family:'Cormorant Garamond',serif; font-size:36px; font-weight:300; color:var(--parchment); line-height:1; margin-bottom:8px; }
+.pillar-title { font-size:10px; font-weight:700; letter-spacing:3px; color:var(--rg-clay); text-transform:uppercase; margin-bottom:6px; }
+.pillar-desc { font-size:13px; font-weight:300; color:var(--ink-light); line-height:1.6; }
+
+/* ── EQUIPMENT ────────────────────────────────── */
+.equipment-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:2px; background:var(--parchment); margin-top:48px; max-width:1200px; }
+.equip-card { background:var(--white); padding:32px 28px; position:relative; transition:background 0.2s; }
+.equip-card:hover { background:var(--cream-dark); }
+.equip-icon { font-size:28px; margin-bottom:16px; }
+.equip-name { font-family:'Cormorant Garamond',serif; font-size:20px; font-weight:600; color:var(--ink); margin-bottom:4px; }
+.equip-why { font-size:12px; font-weight:400; color:var(--ink-light); line-height:1.6; margin-bottom:12px; }
+.equip-tag { font-size:9px; font-weight:700; letter-spacing:3px; text-transform:uppercase; color:var(--wimbledon-mid); padding:4px 10px; border:1px solid var(--wimbledon-light); display:inline-block; border-radius:1px; }
+
+/* ── PHASE HEADER ─────────────────────────────── */
+.phase-banner { padding:56px 6vw 0; background:var(--cream); max-width:1400px; margin:0 auto; }
+.phase-banner-inner { border-left:3px solid var(--rg-clay); padding:0 0 0 32px; display:grid; grid-template-columns:auto 1fr; gap:40px; align-items:center; }
+.phase-num-large { font-family:'Cormorant Garamond',serif; font-size:100px; font-weight:300; color:var(--parchment); line-height:1; letter-spacing:-3px; }
+.phase-title { font-family:'Cormorant Garamond',serif; font-size:clamp(32px,4vw,52px); font-weight:600; color:var(--ink); }
+.phase-title em { font-style:italic; color:var(--rg-clay); }
+.phase-weeks-label { font-size:10px; font-weight:700; letter-spacing:4px; color:var(--gold); text-transform:uppercase; margin-bottom:8px; }
+.phase-description { font-size:14px; font-weight:300; color:var(--ink-light); max-width:600px; line-height:1.7; margin-top:10px; }
+
+/* ── WEEK CARDS ───────────────────────────────── */
+.weeks-container { padding:32px 6vw 64px; max-width:1400px; margin:0 auto; display:grid; grid-template-columns:repeat(auto-fill,minmax(340px,1fr)); gap:2px; background:var(--parchment); border:1px solid var(--parchment); }
+.week-card { background:var(--white); display:flex; flex-direction:column; transition:box-shadow 0.25s; position:relative; }
+.week-card:hover { box-shadow:0 8px 40px rgba(26,20,16,0.12); z-index:2; }
+.week-card.completed { background: #f0faf4; }
+.week-card.completed .wc-header { background: rgba(45,107,69,0.05); }
+.week-complete-badge {
+  position:absolute; top:14px; right:14px;
+  background:var(--wimbledon-mid); color:white;
+  font-size:8px; font-weight:700; letter-spacing:2px; text-transform:uppercase;
+  padding:3px 8px; border-radius:1px;
+}
+.wc-header { padding:24px 28px 20px; border-bottom:1px solid var(--cream-dark); display:flex; justify-content:space-between; align-items:flex-start; gap:12px; }
+.wc-week-num { font-size:9px; font-weight:700; letter-spacing:4px; text-transform:uppercase; color:var(--gold); margin-bottom:6px; }
+.wc-title { font-family:'Cormorant Garamond',serif; font-size:24px; font-weight:600; color:var(--ink); line-height:1.1; }
+.wc-badge { font-size:9px; font-weight:700; letter-spacing:2px; text-transform:uppercase; padding:5px 10px; border-radius:1px; flex-shrink:0; margin-top:4px; }
+.badge-clay   { background:rgba(193,68,14,0.1);  color:var(--rg-clay);       border:1px solid rgba(193,68,14,0.25); }
+.badge-grass  { background:rgba(26,74,46,0.1);   color:var(--wimbledon-mid); border:1px solid rgba(26,74,46,0.25); }
+.badge-gold   { background:rgba(184,150,28,0.1); color:var(--gold);          border:1px solid rgba(184,150,28,0.3); }
+.badge-purple { background:rgba(91,45,130,0.1);  color:var(--purple-rg);     border:1px solid rgba(91,45,130,0.25); }
+.badge-neutral{ background:rgba(26,20,16,0.05);  color:var(--ink-light);     border:1px solid rgba(26,20,16,0.15); }
+.wc-body { padding:24px 28px; flex:1; }
+.session-block { margin-bottom:20px; }
+.session-block:last-child { margin-bottom:0; }
+.session-header { display:flex; align-items:center; gap:10px; margin-bottom:12px; padding-bottom:10px; border-bottom:1px solid var(--cream-dark); }
+.session-pip { width:8px; height:8px; border-radius:50%; flex-shrink:0; }
+.pip-am { background:var(--rg-clay); }
+.pip-pm { background:var(--wimbledon-mid); }
+.session-time-label { font-size:10px; font-weight:700; letter-spacing:3px; text-transform:uppercase; }
+.label-am { color:var(--rg-clay); }
+.label-pm { color:var(--wimbledon-mid); }
+.session-duration { margin-left:auto; font-size:10px; font-weight:600; color:var(--parchment); letter-spacing:1px; }
+.session-list { list-style:none; }
+.session-list li { font-size:13px; font-weight:300; color:var(--ink-mid); padding:5px 0 5px 16px; position:relative; line-height:1.5; border-bottom:1px solid rgba(26,20,16,0.04); }
+.session-list li:last-child { border-bottom:none; }
+.session-list li::before { content:''; position:absolute; left:0; top:13px; width:5px; height:1px; background:var(--gold); }
+.wc-footer { padding:14px 28px; background:var(--cream); border-top:1px solid var(--cream-dark); display:flex; align-items:center; justify-content:space-between; gap:12px; }
+.wc-focus { font-size:10px; font-weight:600; letter-spacing:2px; text-transform:uppercase; color:var(--ink-light); flex:1; }
+.wc-focus span { color:var(--rg-clay); font-weight:700; }
+.wc-mark-btn {
+  font-size:8px; font-weight:700; letter-spacing:2px; text-transform:uppercase;
+  padding:6px 12px; border-radius:1px; cursor:pointer; white-space:nowrap;
+  border:1px solid var(--parchment); background:transparent; color:var(--ink-light);
+  transition: all 0.2s;
+}
+.wc-mark-btn:hover { border-color:var(--wimbledon-mid); color:var(--wimbledon-mid); }
+.week-card.completed .wc-mark-btn { background:var(--wimbledon-mid); border-color:var(--wimbledon-mid); color:white; }
+
+/* ── SCHEDULE TABLE ───────────────────────────── */
+.schedule-wrap { max-width:1200px; margin:0 auto; padding:0 6vw 80px; }
+.schedule-table-wrap { border:1px solid var(--parchment); border-radius:2px; overflow:hidden; margin-top:40px; }
+.sched-table { width:100%; border-collapse:collapse; }
+.sched-table thead tr { background:var(--wimbledon); }
+.sched-table th { font-size:9px; font-weight:700; letter-spacing:4px; text-transform:uppercase; color:var(--gold-light); padding:16px 24px; text-align:left; }
+.sched-table tbody tr { border-bottom:1px solid var(--cream-dark); background:var(--white); transition:background 0.15s; }
+.sched-table tbody tr:hover { background:var(--cream); }
+.sched-table tbody tr.rest-row { background:var(--cream); }
+.sched-table td { padding:16px 24px; font-size:13px; font-weight:300; color:var(--ink-mid); vertical-align:top; line-height:1.5; }
+.day-cell { font-family:'Cormorant Garamond',serif; font-size:18px!important; font-weight:600!important; color:var(--ink)!important; min-width:120px; }
+.rest-label { font-style:italic; color:var(--rg-clay)!important; font-weight:400!important; }
+.am-cell { color:var(--rg-clay)!important; font-weight:400!important; }
+.pm-cell { color:var(--wimbledon-mid)!important; font-weight:400!important; }
+
+/* ── EXTRAS ───────────────────────────────────── */
+.extras-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:2px; background:var(--parchment); border:1px solid var(--parchment); max-width:1200px; margin:40px auto 0; }
+.extra-card { background:var(--white); padding:32px 28px; transition:background 0.2s; }
+.extra-card:hover { background:var(--cream-dark); }
+.extra-card-top { display:flex; align-items:center; gap:12px; margin-bottom:20px; padding-bottom:16px; border-bottom:1px solid var(--cream-dark); }
+.extra-num { font-family:'Cormorant Garamond',serif; font-size:40px; font-weight:300; color:var(--parchment); line-height:1; }
+.extra-title { font-family:'Cormorant Garamond',serif; font-size:20px; font-weight:600; color:var(--ink); line-height:1.2; }
+.extra-list { list-style:none; }
+.extra-list li { font-size:13px; font-weight:300; color:var(--ink-mid); padding:6px 0 6px 16px; border-bottom:1px solid rgba(26,20,16,0.05); line-height:1.5; position:relative; }
+.extra-list li:last-child { border-bottom:none; }
+.extra-list li::before { content:''; position:absolute; left:0; top:14px; width:5px; height:1px; background:var(--gold); }
+
+/* ── CLOSING ──────────────────────────────────── */
+.closing { background:var(--wimbledon); padding:100px 6vw; text-align:center; position:relative; overflow:hidden; }
+.closing::before { content:''; position:absolute; inset:0; background:repeating-linear-gradient(175deg,transparent 0px,transparent 18px,rgba(255,255,255,0.02) 18px,rgba(255,255,255,0.02) 20px); }
+.closing-inner { position:relative; z-index:2; max-width:700px; margin:0 auto; }
+.closing-ornament { display:flex; align-items:center; justify-content:center; gap:16px; margin-bottom:40px; }
+.closing-orn-line { width:60px; height:1px; background:var(--gold); }
+.closing-orn-diamond { width:6px; height:6px; background:var(--rg-clay); transform:rotate(45deg); }
+.closing-quote { font-family:'Cormorant Garamond',serif; font-size:clamp(22px,3.5vw,38px); font-weight:300; font-style:italic; color:var(--white); line-height:1.5; margin-bottom:24px; }
+.closing-attribution { font-size:10px; font-weight:600; letter-spacing:4px; color:var(--gold-light); text-transform:uppercase; }
+.closing-name-large { margin-top:64px; font-family:'Cormorant Garamond',serif; font-size:clamp(40px,7vw,90px); font-weight:300; color:rgba(253,251,247,0.08); letter-spacing:8px; text-transform:uppercase; line-height:1; }
+.closing-footer { margin-top:48px; padding-top:32px; border-top:1px solid rgba(184,150,28,0.2); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; }
+.closing-footer-name { font-family:'Cormorant Garamond',serif; font-size:18px; font-weight:600; color:var(--gold-light); letter-spacing:1px; }
+.closing-footer-tag { font-size:9px; font-weight:600; letter-spacing:4px; color:rgba(253,251,247,0.35); text-transform:uppercase; }
+
+/* ── SCROLL ANIMATIONS ────────────────────────── */
+.reveal { opacity:0; transform:translateY(20px); transition: opacity 0.7s ease, transform 0.7s ease; }
+.reveal.visible { opacity:1; transform:translateY(0); }
+
+/* ── RESPONSIVE ───────────────────────────────── */
+@media (max-width:900px) {
+  .nav-links { display:none; }
+  .nav-hamburger { display:flex; }
+  .nav-links.mobile-open {
+    display:flex; flex-direction:column;
+    position:fixed; top:var(--nav-h); left:0; right:0;
+    background:rgba(26,74,46,0.98); padding:16px;
+    border-bottom:1px solid rgba(184,150,28,0.2);
+  }
+  .nav-links.mobile-open a { padding:12px 16px; }
+  #tracker-panel { width:100%; }
+  .philosophy-layout { grid-template-columns:1fr; gap:40px; }
+  .cover-stats-row { flex-wrap:wrap; }
+  .cover-stat { min-width:120px; flex:1 1 40%; }
+  .phase-banner-inner { grid-template-columns:1fr; gap:16px; }
+  .phase-num-large { font-size:64px; }
+  .closing-footer { flex-direction:column; text-align:center; }
+}
+
+/* ── PRINT ────────────────────────────────────── */
+@media print {
+  #site-nav, #tracker-panel, .cover-scroll-cue, .nav-btn-tracker, .wc-mark-btn { display:none!important; }
+  body { padding-top:0!important; }
+  .cover { min-height:auto; page-break-after:always; }
+  .week-card { break-inside:avoid; }
+  .reveal { opacity:1!important; transform:none!important; }
+  .section { padding:40px 6vw; }
+}
+</style>
+</head>
+<body>
+
+<!-- ══ STICKY NAV ════════════════════════════════ -->
+<nav id="site-nav">
+  <div class="nav-name">Isabella <em>Lopez</em></div>
+  <ul class="nav-links" id="nav-links">
+    <li><a href="#philosophy">Philosophy</a></li>
+    <li><a href="#equipment">Equipment</a></li>
+    <li><a href="#phase1">Phase I</a></li>
+    <li><a href="#phase2">Phase II</a></li>
+    <li><a href="#phase3">Phase III</a></li>
+    <li><a href="#schedule">Schedule</a></li>
+    <li><a href="#offcourt">Off Court</a></li>
+  </ul>
+  <div class="nav-actions">
+    <button class="nav-btn nav-btn-tracker" onclick="toggleTracker()">📋 Progress</button>
+    <button class="nav-btn nav-btn-print" onclick="window.print()">🖨 Print</button>
+    <button class="nav-hamburger" id="hamburger" onclick="toggleMobileNav()" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- ══ PROGRESS TRACKER PANEL ═══════════════════ -->
+<div id="tracker-panel">
+  <div class="tracker-inner">
+    <div class="tracker-head">
+      <div class="tracker-title">Isabella's Progress</div>
+      <button class="tracker-close" onclick="toggleTracker()">✕</button>
+    </div>
+    <div class="tracker-progress-bar-wrap">
+      <div class="tracker-progress-bar" id="progress-bar" style="width:0%"></div>
+    </div>
+    <div class="tracker-progress-label" id="progress-label">0 of 12 weeks complete</div>
+
+    <div class="tracker-phase-label">Phase I · Foundation &amp; Form</div>
+    <div class="tracker-week-row" data-week="1" onclick="toggleWeek(1)"><div class="tracker-check" id="tc-1"></div><span class="tracker-week-num-sm">W01</span><span class="tracker-week-title">Move Like an Athlete</span></div>
+    <div class="tracker-week-row" data-week="2" onclick="toggleWeek(2)"><div class="tracker-check" id="tc-2"></div><span class="tracker-week-num-sm">W02</span><span class="tracker-week-title">Serve Foundations</span></div>
+    <div class="tracker-week-row" data-week="3" onclick="toggleWeek(3)"><div class="tracker-check" id="tc-3"></div><span class="tracker-week-num-sm">W03</span><span class="tracker-week-title">Net Game &amp; Volleys</span></div>
+    <div class="tracker-week-row" data-week="4" onclick="toggleWeek(4)"><div class="tracker-check" id="tc-4"></div><span class="tracker-week-num-sm">W04</span><span class="tracker-week-title">Assessment &amp; Reset</span></div>
+
+    <div class="tracker-phase-label">Phase II · Power &amp; Tactics</div>
+    <div class="tracker-week-row" data-week="5" onclick="toggleWeek(5)"><div class="tracker-check" id="tc-5"></div><span class="tracker-week-num-sm">W05</span><span class="tracker-week-title">Topspin Weapon</span></div>
+    <div class="tracker-week-row" data-week="6" onclick="toggleWeek(6)"><div class="tracker-check" id="tc-6"></div><span class="tracker-week-num-sm">W06</span><span class="tracker-week-title">Tactical Patterns</span></div>
+    <div class="tracker-week-row" data-week="7" onclick="toggleWeek(7)"><div class="tracker-check" id="tc-7"></div><span class="tracker-week-num-sm">W07</span><span class="tracker-week-title">Second Serve Dominance</span></div>
+    <div class="tracker-week-row" data-week="8" onclick="toggleWeek(8)"><div class="tracker-check" id="tc-8"></div><span class="tracker-week-num-sm">W08</span><span class="tracker-week-title">Match Simulation</span></div>
+
+    <div class="tracker-phase-label">Phase III · Competition &amp; Identity</div>
+    <div class="tracker-week-row" data-week="9" onclick="toggleWeek(9)"><div class="tracker-check" id="tc-9"></div><span class="tracker-week-num-sm">W09</span><span class="tracker-week-title">Drop Shot &amp; Slice</span></div>
+    <div class="tracker-week-row" data-week="10" onclick="toggleWeek(10)"><div class="tracker-check" id="tc-10"></div><span class="tracker-week-num-sm">W10</span><span class="tracker-week-title">Mental Toughness</span></div>
+    <div class="tracker-week-row" data-week="11" onclick="toggleWeek(11)"><div class="tracker-check" id="tc-11"></div><span class="tracker-week-num-sm">W11</span><span class="tracker-week-title">Peak Performance</span></div>
+    <div class="tracker-week-row" data-week="12" onclick="toggleWeek(12)"><div class="tracker-check" id="tc-12"></div><span class="tracker-week-num-sm">W12</span><span class="tracker-week-title">Graduation</span></div>
+
+    <button class="tracker-reset" onclick="resetTracker()">Reset All Progress</button>
+  </div>
+</div>
+
+<!-- ══ COVER ═════════════════════════════════════ -->
+<section class="cover" id="top">
+  <div class="cover-inner">
+    <div class="cover-crest">
+      <div class="crest-line"></div>
+      <span class="crest-text">Elite Junior Development Programme</span>
+      <div class="crest-line right"></div>
+    </div>
+    <div class="cover-name">Isabella<em>Lopez</em></div>
+    <div class="cover-divider">
+      <div class="divider-ornament"></div>
+      <div class="divider-diamond"></div>
+      <div class="divider-ornament r"></div>
+    </div>
+    <p class="cover-subtitle">The Twelve-Week Elite Tennis Programme &nbsp;·&nbsp; Age 12</p>
+    <div class="cover-stats-row">
+      <div class="cover-stat"><span class="cover-stat-n">12</span><span class="cover-stat-l">Weeks</span></div>
+      <div class="cover-stat"><span class="cover-stat-n">3</span><span class="cover-stat-l">Phases</span></div>
+      <div class="cover-stat"><span class="cover-stat-n">2×</span><span class="cover-stat-l">Daily Sessions</span></div>
+      <div class="cover-stat"><span class="cover-stat-n">84</span><span class="cover-stat-l">Training Days</span></div>
+    </div>
+    <div class="cover-badge">
+      <div class="badge-dot"></div>
+      <span>Clay · Grass · Hard Court · Anywhere</span>
+      <div class="badge-dot"></div>
+    </div>
+  </div>
+  <div class="cover-scroll-cue" onclick="document.getElementById('philosophy').scrollIntoView({behavior:'smooth'})">
+    <span class="scroll-cue-text">Begin</span>
+    <div class="scroll-cue-arrow"></div>
+  </div>
+</section>
+
+<!-- ══ PHILOSOPHY ════════════════════════════════ -->
+<section class="section section-white" id="philosophy" style="padding-bottom:0;">
+  <div style="max-width:1200px;margin:0 auto;">
+    <div class="philosophy-layout">
+      <div class="reveal">
+        <div class="section-eyebrow"><div class="eyebrow-line"></div><span class="eyebrow-text">The Approach</span></div>
+        <h2 class="section-heading">Built the Way<em> Champions</em> Are Made</h2>
+        <p class="section-body">This programme draws from the coaching philosophies of the Académie de Tennis at Roland Garros, the LTA's elite junior pathways at Wimbledon, the Bollettieri Academy, and Patrick Mouratoglou's methods with the world's top players.</p>
+        <p class="section-body" style="margin-top:14px;">Isabella's programme is built on a simple truth: greatness at any level is not about doing extraordinary things — it is about doing ordinary things with extraordinary consistency. Two sessions a day, every day, for twelve weeks.</p>
+        <div style="margin-top:32px;padding:24px 28px;border-left:3px solid var(--rg-clay);background:var(--cream);">
+          <p style="font-family:'Cormorant Garamond',serif;font-size:18px;font-style:italic;color:var(--ink);line-height:1.6;">"Every champion was once a contender who refused to give up."</p>
+          <p style="font-size:10px;font-weight:700;letter-spacing:3px;color:var(--gold);text-transform:uppercase;margin-top:10px;">— Stan Smith, Wimbledon Champion</p>
+        </div>
+      </div>
+      <div class="reveal">
+        <div class="pillars-grid">
+          <div class="pillar"><div class="pillar-num">01</div><div class="pillar-title">Technical</div><div class="pillar-desc">Every stroke built from the ground up — grip, stance, swing path, follow-through, and spin mechanics.</div></div>
+          <div class="pillar"><div class="pillar-num">02</div><div class="pillar-title">Athletic</div><div class="pillar-desc">Speed, agility, core strength, explosive footwork, and injury-proofing the young body.</div></div>
+          <div class="pillar"><div class="pillar-num">03</div><div class="pillar-title">Tactical</div><div class="pillar-desc">Pattern play, court geometry, reading opponents, and constructing points with intention.</div></div>
+          <div class="pillar"><div class="pillar-num">04</div><div class="pillar-title">Mental</div><div class="pillar-desc">Visualization, competition nerves, between-point rituals, and building an unshakeable identity.</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ EQUIPMENT ═════════════════════════════════ -->
+<section class="section section-white" id="equipment">
+  <div style="max-width:1200px;margin:0 auto;">
+    <div class="section-eyebrow reveal"><div class="eyebrow-line"></div><span class="eyebrow-text">Isabella's Kit</span></div>
+    <h2 class="section-heading reveal">Recommended <em>Equipment</em></h2>
+    <p class="section-body reveal">These tools elevate each session and are used by top junior academies worldwide. None are compulsory — but each one gives Isabella a measurable edge.</p>
+    <div class="equipment-grid">
+      <div class="equip-card reveal"><div class="equip-icon">🎾</div><div class="equip-name">Performance Racket</div><div class="equip-why">A junior racket sized for age 12 (25–26 inch, 240–260g). Head-heavy for power, or head-light for control. Restring every 6–8 weeks during intensive training.</div><span class="equip-tag">Core Equipment</span></div>
+      <div class="equip-card reveal"><div class="equip-icon">👟</div><div class="equip-name">Court Shoes</div><div class="equip-why">Lateral-support tennis shoes specific to court surface. Clay shoes have a herringbone sole; grass shoes have pimple soles. Ankle protection is non-negotiable at this training volume.</div><span class="equip-tag">Essential</span></div>
+      <div class="equip-card reveal"><div class="equip-icon">⚡</div><div class="equip-name">Agility Ladder</div><div class="equip-why">A 20-foot flat ladder used every morning for footwork patterns. Builds the fast-twitch muscle fibres that separate elite movers. Rolls up to fit in a bag — usable anywhere on earth.</div><span class="equip-tag">Morning Sessions</span></div>
+      <div class="equip-card reveal"><div class="equip-icon">🏋️</div><div class="equip-name">Resistance Bands</div><div class="equip-why">Light and medium resistance bands for shoulder pre-hab, rotator cuff strengthening, and hip activation. The single most important injury prevention tool for a young tennis player.</div><span class="equip-tag">Injury Prevention</span></div>
+      <div class="equip-card reveal"><div class="equip-icon">🟠</div><div class="equip-name">Medicine Ball (2–3 kg)</div><div class="equip-why">Used for rotational power exercises that directly transfer to topspin and serve speed. Mimics the kinetic chain of a tennis stroke far better than any gym machine.</div><span class="equip-tag">Power Development</span></div>
+      <div class="equip-card reveal"><div class="equip-icon">📐</div><div class="equip-name">Target Cones (x10)</div><div class="equip-why">Small flat cones placed in the court as targets for serve, return, and groundstroke drills. The difference between hitting "crosscourt" and hitting a precise location is what creates elite accuracy.</div><span class="equip-tag">Precision Drills</span></div>
+      <div class="equip-card reveal"><div class="equip-icon">🔵</div><div class="equip-name">Foam Roller</div><div class="equip-why">Post-session soft tissue recovery for legs, glutes, and upper back. At this training frequency, recovery quality determines whether Isabella gets stronger or gets injured.</div><span class="equip-tag">Recovery</span></div>
+      <div class="equip-card reveal"><div class="equip-icon">📓</div><div class="equip-name">Training Journal</div><div class="equip-why">A dedicated notebook for post-session observations. Every elite player in history has kept one. Patterns across 12 weeks become visible only when written down — this is Isabella's private coaching tool.</div><span class="equip-tag">Mental Edge</span></div>
+      <div class="equip-card reveal"><div class="equip-icon">⏱️</div><div class="equip-name">Sports Watch / Timer</div><div class="equip-why">For timed sprint intervals, rest periods, and on-court drill segments. Precision in rest-to-work ratios is what makes athletic conditioning scientific rather than guesswork.</div><span class="equip-tag">All Sessions</span></div>
+      <div class="equip-card reveal"><div class="equip-icon">🎯</div><div class="equip-name">Ball Hopper (50–75 balls)</div><div class="equip-why">A standard wire ball hopper allows solo feeding drills, serving practice, and technical repetition without a partner. The most efficient way to accumulate the thousands of reps that build muscle memory.</div><span class="equip-tag">Solo Drilling</span></div>
+      <div class="equip-card reveal"><div class="equip-icon">📱</div><div class="equip-name">Phone Tripod / Stand</div><div class="equip-why">Set up to film serves and groundstrokes once per week. Self-video review is used by every professional player in the world. What you feel and what you actually do are often completely different.</div><span class="equip-tag">Technique Review</span></div>
+      <div class="equip-card reveal"><div class="equip-icon">🧊</div><div class="equip-name">Ice Pack / Cold Therapy</div><div class="equip-why">For post-match shoulder and knee care. Applied for 10–15 minutes after intense sessions. Professional players use cold therapy daily. Prevention at 12 means a career free of chronic injury.</div><span class="equip-tag">Recovery</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ PHASE 1 ════════════════════════════════════ -->
+<div id="phase1">
+<div class="phase-banner reveal" style="background:var(--cream);padding-top:64px;">
+  <div class="phase-banner-inner" style="border-left-color:var(--rg-clay);">
+    <div class="phase-num-large" style="color:rgba(193,68,14,0.15);">I</div>
+    <div class="phase-text-block">
+      <div class="phase-weeks-label">Weeks 1 – 4</div>
+      <div class="phase-title">Foundation &amp; <em>Form</em></div>
+      <p class="phase-description">The clay court season demands patience. These four weeks are about building the athletic body and locking in technically correct movement. Every elite coach agrees: poor habits formed at this age are the hardest to fix. Isabella learns to do things right before she learns to do them fast.</p>
+    </div>
+  </div>
+</div>
+<div class="weeks-container" style="margin-top:24px;padding-top:2px;">
+
+  <div class="week-card reveal" id="week-card-1">
+    <div class="wc-header"><div class="wc-meta"><div class="wc-week-num">Isabella Lopez · Week 01</div><div class="wc-title">Move Like an Athlete</div></div><span class="wc-badge badge-clay">Footwork</span></div>
+    <div class="wc-body">
+      <div class="session-block"><div class="session-header"><div class="session-pip pip-am"></div><span class="session-time-label label-am">Morning Session</span><span class="session-duration">45 min</span></div>
+        <ul class="session-list"><li>10-min brisk walk progressing to light jog warm-up</li><li>Agility ladder — high knees, lateral shuffle, in-out-in: 4 × 30 sec each pattern</li><li>Split-step drill: jump and land softly on two feet — 3 sets × 20 reps</li><li>Spider drill on court: touch all 6 cones, 3 rounds, rest 90 sec between</li><li>Resistance band hip activation: side-steps and clamshells — 2 × 15 each</li><li>5-min cool-down: quad, calf, hip flexor static stretches — 30 sec each</li></ul>
+      </div>
+      <div class="session-block"><div class="session-header"><div class="session-pip pip-pm"></div><span class="session-time-label label-pm">Evening Session</span><span class="session-duration">60 min</span></div>
+        <ul class="session-list"><li>Forehand groundstroke basics: Eastern grip, unit turn, low-to-high swing — 50 fed balls from hopper</li><li>Backhand groundstroke: two-handed grip, shoulder turn, finish high — 50 fed balls</li><li>Shadow swings against fence (no ball): 3 × 20 each side, focus on kinetic chain</li><li>Target cone practice: hit 5 consecutive forehands to deep crosscourt cone</li><li>10-min visualization: eyes closed, picture hitting 10 clean forehands in a row</li><li>Journal entry: 3 observations about your swing today</li></ul>
+      </div>
+    </div>
+    <div class="wc-footer"><div class="wc-focus">Isabella's Focus: <span>Foundation before speed. Technique before power.</span></div><button class="wc-mark-btn" onclick="toggleWeek(1)">Mark Complete</button></div>
+  </div>
+
+  <div class="week-card reveal" id="week-card-2">
+    <div class="wc-header"><div class="wc-meta"><div class="wc-week-num">Isabella Lopez · Week 02</div><div class="wc-title">Serve Foundations</div></div><span class="wc-badge badge-grass">Serve</span></div>
+    <div class="wc-body">
+      <div class="session-block"><div class="session-header"><div class="session-pip pip-am"></div><span class="session-time-label label-am">Morning Session</span><span class="session-duration">45 min</span></div>
+        <ul class="session-list"><li>Dynamic warm-up: jog 8 min, arm circles, leg swings, trunk rotations</li><li>Core circuit: 3 × (15 sit-ups, 15 bicycle crunches, 20-sec plank)</li><li>Resistance band external rotation: 3 × 15 each arm — shoulder health is paramount</li><li>Medicine ball rotational throw vs. wall: 3 × 12 each side (serve power transfer)</li><li>Wrist flexor and extensor stretch: 30 sec each hand, both directions</li></ul>
+      </div>
+      <div class="session-block"><div class="session-header"><div class="session-pip pip-pm"></div><span class="session-time-label label-pm">Evening Session</span><span class="session-duration">60 min</span></div>
+        <ul class="session-list"><li>Serve toss drill (racket-free): same spot in the air, same height — 20 consecutive clean tosses</li><li>Trophy position drill: stop at trophy position, hold 3 sec, complete motion — 30 serves</li><li>Baseline rally with partner or wall: 20 min of steady groundstrokes, footwork to every ball</li><li>Phone filming: record 10 serves, watch back immediately, identify one correction</li><li>Mental log: count rallies of 5+ shots — tonight's target is 5 such rallies</li></ul>
+      </div>
+    </div>
+    <div class="wc-footer"><div class="wc-focus">Isabella's Focus: <span>The toss is the serve. Perfect the toss, perfect the serve.</span></div><button class="wc-mark-btn" onclick="toggleWeek(2)">Mark Complete</button></div>
+  </div>
+
+  <div class="week-card reveal" id="week-card-3">
+    <div class="wc-header"><div class="wc-meta"><div class="wc-week-num">Isabella Lopez · Week 03</div><div class="wc-title">Net Game &amp; Volleys</div></div><span class="wc-badge badge-grass">Net Play</span></div>
+    <div class="wc-body">
+      <div class="session-block"><div class="session-header"><div class="session-pip pip-am"></div><span class="session-time-label label-am">Morning Session</span><span class="session-duration">45 min</span></div>
+        <ul class="session-list"><li>Agility ladder warm-up: all patterns from Week 1, now faster — 10 min</li><li>Lateral shuffle cone drill: 4 × 20m, stay low, touch each cone</li><li>T-drill (court variation with cones): target sub-10 seconds, 4 rounds</li><li>Carioca (cross-step lateral run): 4 × 20m each direction — essential for net approach</li><li>Wall sits: 3 × 30 sec — builds the low stance needed for volleys</li></ul>
+      </div>
+      <div class="session-block"><div class="session-header"><div class="session-pip pip-pm"></div><span class="session-time-label label-pm">Evening Session</span><span class="session-duration">60 min</span></div>
+        <ul class="session-list"><li>Volley mechanics vs. partner: compact punch — no backswing, continental grip — 3 × 15 each side</li><li>Approach shot + volley drill: short ball feed → approach → finish at net — 20 reps</li><li>Overhead smash: 20 reps from lob feed, trophy position to aggressive contact point</li><li>Watch 15 min of Wimbledon net play (Navratilova, Edberg, Federer) — identify the footwork</li><li>Journal: what did the great net players do with their feet before the ball arrived?</li></ul>
+      </div>
+    </div>
+    <div class="wc-footer"><div class="wc-focus">Isabella's Focus: <span>Wimbledon is won and lost at the net. Own it.</span></div><button class="wc-mark-btn" onclick="toggleWeek(3)">Mark Complete</button></div>
+  </div>
+
+  <div class="week-card reveal" id="week-card-4">
+    <div class="wc-header"><div class="wc-meta"><div class="wc-week-num">Isabella Lopez · Week 04</div><div class="wc-title">Assessment &amp; Reset</div></div><span class="wc-badge badge-neutral">Review</span></div>
+    <div class="wc-body">
+      <div class="session-block"><div class="session-header"><div class="session-pip pip-am"></div><span class="session-time-label label-am">Morning Session</span><span class="session-duration">40 min</span></div>
+        <ul class="session-list"><li>Active recovery: 15-min easy jog at conversational pace</li><li>Yoga sun salutations: 5 rounds — flexibility, body awareness, calm</li><li>Balance drills: single-leg stand 30 sec each, eyes open then closed</li><li>Foam roller: IT band, quads, upper back — 10 min deliberate recovery</li><li>Retest spider drill: time it, compare to Week 1 — record improvement</li></ul>
+      </div>
+      <div class="session-block"><div class="session-header"><div class="session-pip pip-pm"></div><span class="session-time-label label-pm">Evening Session</span><span class="session-duration">60 min</span></div>
+        <ul class="session-list"><li>Self-assessment points: score every groundstroke as "correct form" or "needs work" — aim for 70%+</li><li>Serve assessment: count first-serve percentage into box — target 50%</li><li>Film review: compare today's video to Week 2's recording — what changed?</li><li>Journal review: reread Weeks 1–3 entries, write Phase 2 goals in three sentences</li><li>Visualization: 10-min eyes-closed mental rehearsal of your best session so far</li></ul>
+      </div>
+    </div>
+    <div class="wc-footer"><div class="wc-focus">Isabella's Focus: <span>Measure progress. Celebrate growth. Set sights higher.</span></div><button class="wc-mark-btn" onclick="toggleWeek(4)">Mark Complete</button></div>
+  </div>
+
+</div>
+</div>
+
+<!-- ══ PHASE 2 ════════════════════════════════════ -->
+<div id="phase2">
+<div class="phase-banner reveal" style="background:var(--cream);padding-top:64px;max-width:100%;">
+  <div style="max-width:1400px;margin:0 auto;padding:0 6vw;">
+    <div class="phase-banner-inner" style="border-left-color:var(--wimbledon-mid);">
+      <div class="phase-num-large" style="color:rgba(26,74,46,0.12);">II</div>
+      <div class="phase-text-block">
+        <div class="phase-weeks-label">Weeks 5 – 8</div>
+        <div class="phase-title">Power &amp; <em>Tactics</em></div>
+        <p class="phase-description">The Wimbledon grass demands aggression and decisiveness. Technique is now locked in — Isabella begins adding speed, depth, heavy spin, and tactical intelligence. She learns to construct points, not merely play them.</p>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="weeks-container" style="margin-top:24px;padding-top:2px;">
+
+  <div class="week-card reveal" id="week-card-5">
+    <div class="wc-header"><div class="wc-meta"><div class="wc-week-num">Isabella Lopez · Week 05</div><div class="wc-title">Topspin Weapon</div></div><span class="wc-badge badge-clay">Spin</span></div>
+    <div class="wc-body">
+      <div class="session-block"><div class="session-header"><div class="session-pip pip-am"></div><span class="session-time-label label-am">Morning Session</span><span class="session-duration">50 min</span></div>
+        <ul class="session-list"><li>Full agility ladder warm-up: all patterns — 12 min</li><li>Explosive jump squats: 3 × 12 — generates the leg drive that creates topspin</li><li>Medicine ball rotational slam: 3 × 10 each side — directly transfers to forehand speed</li><li>Resistance sprint: 6 × 20m with full 90-sec recovery between each</li><li>Core: 3 × (20 Russian twists, 20-sec side plank each side)</li></ul>
+      </div>
+      <div class="session-block"><div class="session-header"><div class="session-pip pip-pm"></div><span class="session-time-label label-pm">Evening Session</span><span class="session-duration">70 min</span></div>
+        <ul class="session-list"><li>Topspin forehand: extreme low-to-high brush, aim for heavy high-bouncing ball — 60 balls from hopper</li><li>Crosscourt target practice: 5 consecutive to deep cone, then switch to down-the-line — 4 × 10</li><li>Kick serve introduction: toss behind head, brush up and through — 30 serves</li><li>"Topspin only" point play: every shot must land in back third of court — 20 min live</li><li>Phone film review: check spin angle on forehand — see the racket brush upward</li></ul>
+      </div>
+    </div>
+    <div class="wc-footer"><div class="wc-focus">Isabella's Focus: <span>Topspin is her clay court weapon. Build it now.</span></div><button class="wc-mark-btn" onclick="toggleWeek(5)">Mark Complete</button></div>
+  </div>
+
+  <div class="week-card reveal" id="week-card-6">
+    <div class="wc-header"><div class="wc-meta"><div class="wc-week-num">Isabella Lopez · Week 06</div><div class="wc-title">Tactical Patterns</div></div><span class="wc-badge badge-purple">Tactics</span></div>
+    <div class="wc-body">
+      <div class="session-block"><div class="session-header"><div class="session-pip pip-am"></div><span class="session-time-label label-am">Morning Session</span><span class="session-duration">50 min</span></div>
+        <ul class="session-list"><li>Jog 10 min; high knees 3 × 20m; butt kicks 3 × 20m</li><li>Reaction drill: partner calls "left/right" — Isabella explodes that direction — 4 × 1 min</li><li>Court sprints: baseline to net and back × 8, work:rest ratio 1:2</li><li>Medicine ball chest pass into wall: 3 × 15 — shoulder stability and power</li><li>Plank progressions: front 30 sec, left 30 sec, right 30 sec — 3 rounds</li></ul>
+      </div>
+      <div class="session-block"><div class="session-header"><div class="session-pip pip-pm"></div><span class="session-time-label label-pm">Evening Session</span><span class="session-duration">70 min</span></div>
+        <ul class="session-list"><li>Pattern A — Inside-out forehand: pull opponent wide to backhand, winner down the line — 15 reps</li><li>Pattern B — Short angle: heavy crosscourt topspin to open court, follow to net — 15 reps</li><li>Pattern C — Serve + 1: first serve to body, second shot to open court — 15 reps each side</li><li>Pattern D — Return + attack: short return crosscourt, rush net on the reply — 15 reps</li><li>Live points: mix all four patterns, name which one you're using before each point</li></ul>
+      </div>
+    </div>
+    <div class="wc-footer"><div class="wc-focus">Isabella's Focus: <span>Champions play patterns. Beginners play the ball.</span></div><button class="wc-mark-btn" onclick="toggleWeek(6)">Mark Complete</button></div>
+  </div>
+
+  <div class="week-card reveal" id="week-card-7">
+    <div class="wc-header"><div class="wc-meta"><div class="wc-week-num">Isabella Lopez · Week 07</div><div class="wc-title">Second Serve Dominance</div></div><span class="wc-badge badge-grass">Serve</span></div>
+    <div class="wc-body">
+      <div class="session-block"><div class="session-header"><div class="session-pip pip-am"></div><span class="session-time-label label-am">Morning Session</span><span class="session-duration">50 min</span></div>
+        <ul class="session-list"><li>Dynamic full-body warm-up: 10 min jog + mobility sequence</li><li>Resistance band shoulder circuit: internal/external rotation, overhead press — 3 × 15 each</li><li>Explosive push-ups: 3 × 10 — builds serve speed through shoulder and chest</li><li>Single-leg lateral bounds: 3 × 10 each — post-serve recovery footwork</li><li>5-min pre-session mental prep: slow breathing, visualize kick serve landing precisely</li></ul>
+      </div>
+      <div class="session-block"><div class="session-header"><div class="session-pip pip-pm"></div><span class="session-time-label label-pm">Evening Session</span><span class="session-duration">70 min</span></div>
+        <ul class="session-list"><li>Second serve target: cones placed in inner half of service box — aim for 70%+ consistency</li><li>Slice serve: sidespin pulls opponent off the court — 30 reps each side</li><li>Return of serve: stand a step inside baseline, shorten backswing, redirect with pace — 30 reps</li><li>"Pressure serve" game: double fault = run one baseline sprint — makes practice real</li><li>Live games: score serve-holding percentage — target holding 65%+ of service games</li></ul>
+      </div>
+    </div>
+    <div class="wc-footer"><div class="wc-focus">Isabella's Focus: <span>A great second serve is a weapon, not a prayer.</span></div><button class="wc-mark-btn" onclick="toggleWeek(7)">Mark Complete</button></div>
+  </div>
+
+  <div class="week-card reveal" id="week-card-8">
+    <div class="wc-header"><div class="wc-meta"><div class="wc-week-num">Isabella Lopez · Week 08</div><div class="wc-title">Match Simulation</div></div><span class="wc-badge badge-neutral">Competition</span></div>
+    <div class="wc-body">
+      <div class="session-block"><div class="session-header"><div class="session-pip pip-am"></div><span class="session-time-label label-am">Morning Session</span><span class="session-duration">50 min</span></div>
+        <ul class="session-list"><li>Pre-match ritual practice: always start identically — jog, stretch, shadow swings, breathing</li><li>Pressure breathing (Mouratoglou protocol): 4-count in, 4-count hold, 6-count out — × 10</li><li>Positive self-talk: stand tall, shoulders back, speak Isabella's personal mantra aloud — 10 times</li><li>Reactive footwork circuit: partner claps = Isabella split-steps — 15 min</li><li>Agility ladder: all patterns at maximum speed — final 10 min</li></ul>
+      </div>
+      <div class="session-block"><div class="session-header"><div class="session-pip pip-pm"></div><span class="session-time-label label-pm">Evening Session</span><span class="session-duration">70 min</span></div>
+        <ul class="session-list"><li>Full competitive set with score — no charity, play every point as if it matters</li><li>Between-game ritual: slow walk, positive self-talk, look up — never down</li><li>Serve bonus rule: ace or service winner = Isabella wins one extra point in the next game</li><li>Post-match review with journal: 3 things done brilliantly, 2 things to sharpen</li><li>Cool-down: full-body stretch 15 min — this is care, not just routine</li></ul>
+      </div>
+    </div>
+    <div class="wc-footer"><div class="wc-focus">Isabella's Focus: <span>Compete. Learn. Grow. Repeat.</span></div><button class="wc-mark-btn" onclick="toggleWeek(8)">Mark Complete</button></div>
+  </div>
+
+</div>
+</div>
+
+<!-- ══ PHASE 3 ════════════════════════════════════ -->
+<div id="phase3">
+<div class="phase-banner reveal" style="background:var(--cream);padding-top:64px;max-width:100%;">
+  <div style="max-width:1400px;margin:0 auto;padding:0 6vw;">
+    <div class="phase-banner-inner" style="border-left-color:var(--purple-rg);">
+      <div class="phase-num-large" style="color:rgba(91,45,130,0.1);">III</div>
+      <div class="phase-text-block">
+        <div class="phase-weeks-label">Weeks 9 – 12</div>
+        <div class="phase-title">Competition &amp; <em>Identity</em></div>
+        <p class="phase-description">The final phase is about becoming a competitor — finding and owning Isabella's style of play. These weeks cement everything built in Phases I and II into permanent muscle memory, tactical instinct, and unshakeable confidence.</p>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="weeks-container" style="margin-top:24px;padding-top:2px;">
+
+  <div class="week-card reveal" id="week-card-9">
+    <div class="wc-header"><div class="wc-meta"><div class="wc-week-num">Isabella Lopez · Week 09</div><div class="wc-title">Drop Shot &amp; Slice</div></div><span class="wc-badge badge-clay">Finesse</span></div>
+    <div class="wc-body">
+      <div class="session-block"><div class="session-header"><div class="session-pip pip-am"></div><span class="session-time-label label-am">Morning Session</span><span class="session-duration">55 min</span></div>
+        <ul class="session-list"><li>Full dynamic warm-up: 12-min run + full mobility sequence</li><li>Deceleration drill: full sprint → stop dead in 2 steps — 10 reps (essential for drop shot recovery)</li><li>Agility ladder: figure-8 pattern, 3 × 1 min with 60-sec rest</li><li>Core: dead bugs 3 × 10, hollow hold 3 × 20 sec — touch control for finesse shots</li><li>Wrist and finger flexibility sequence: 5 min — precision grip for drop shot feel</li></ul>
+      </div>
+      <div class="session-block"><div class="session-header"><div class="session-pip pip-pm"></div><span class="session-time-label label-pm">Evening Session</span><span class="session-duration">75 min</span></div>
+        <ul class="session-list"><li>Backhand slice: open face, high-to-low swing, stay low, land deep — 40 reps from hopper</li><li>Drop shot: disguise as a regular groundstroke, absorb pace, just clear net — 30 reps</li><li>Offensive lob: topspin over net player — 20 reps; defensive lob: buy time deep — 20 reps</li><li>Decision-making live points: opponent plays full court, Isabella chooses each shot freely</li><li>Journal: which shot felt most natural? Which needs 100 more reps?</li></ul>
+      </div>
+    </div>
+    <div class="wc-footer"><div class="wc-focus">Isabella's Focus: <span>The player who can change pace controls the match.</span></div><button class="wc-mark-btn" onclick="toggleWeek(9)">Mark Complete</button></div>
+  </div>
+
+  <div class="week-card reveal" id="week-card-10">
+    <div class="wc-header"><div class="wc-meta"><div class="wc-week-num">Isabella Lopez · Week 10</div><div class="wc-title">Mental Toughness</div></div><span class="wc-badge badge-gold">Mental</span></div>
+    <div class="wc-body">
+      <div class="session-block"><div class="session-header"><div class="session-pip pip-am"></div><span class="session-time-label label-am">Morning Session</span><span class="session-duration">55 min</span></div>
+        <ul class="session-list"><li>"Non-negotiable mornings": complete the full routine regardless of how you feel — this IS the training</li><li>Cold-water face wash or 30-sec cold shower — builds tolerance for discomfort (used by Djokovic, Nadal)</li><li>10-min guided breathing meditation: focus only on the present point — past and future don't exist</li><li>Physical: complete athletic warm-up, 20 min, close with 5 maximum-effort sprints</li><li>Foam roller: full body, 10 min — physical and mental release combined</li></ul>
+      </div>
+      <div class="session-block"><div class="session-header"><div class="session-pip pip-pm"></div><span class="session-time-label label-pm">Evening Session</span><span class="session-duration">75 min</span></div>
+        <ul class="session-list"><li>"Tie-break only" sessions: every game starts 6–6 — build comfort in high-pressure situations</li><li>Gracious losing practice: shake hands with real warmth, no slumping, reset within 30 seconds</li><li>Pressure serving: double fault = one baseline sprint — connects practice consequences to real ones</li><li>Opponent analysis drill: after each lost point, name what they did well — builds tactical respect</li><li>Journal: "What is my style of play? What makes Isabella Lopez dangerous on any surface?"</li></ul>
+      </div>
+    </div>
+    <div class="wc-footer"><div class="wc-focus">Isabella's Focus: <span>The match begins in the mind. Win there first.</span></div><button class="wc-mark-btn" onclick="toggleWeek(10)">Mark Complete</button></div>
+  </div>
+
+  <div class="week-card reveal" id="week-card-11">
+    <div class="wc-header"><div class="wc-meta"><div class="wc-week-num">Isabella Lopez · Week 11</div><div class="wc-title">Peak Performance</div></div><span class="wc-badge badge-gold">Peak</span></div>
+    <div class="wc-body">
+      <div class="session-block"><div class="session-header"><div class="session-pip pip-am"></div><span class="session-time-label label-am">Morning Session</span><span class="session-duration">55 min</span></div>
+        <ul class="session-list"><li>Full athletic session at best effort: 15-min jog, 20-min agility ladder (fastest yet), 10-min sprints</li><li>Plyometric push-ups: 3 × 8 — explosive first-step power is the goal</li><li>Single-leg squat: 3 × 10 each — court balance and deceleration control</li><li>Full 45-second static stretch sequence — this week is about feeling exceptional</li><li>Cold therapy: ice pack on shoulders 10 min post-session</li></ul>
+      </div>
+      <div class="session-block"><div class="session-header"><div class="session-pip pip-pm"></div><span class="session-time-label label-pm">Evening Session</span><span class="session-duration">75 min</span></div>
+        <ul class="session-list"><li>Best-of-3 sets match simulation: full score, full ritual between every game</li><li>Hit every shot in the arsenal with intention — this is Isabella's showcase week</li><li>Film all three sets, review with parent or coach — identify 2 signature moments</li><li>Scouting report journal: "What would an opponent need to do to beat me today?"</li><li>Serve: use all three (flat, kick, slice) at least twice each in every service game</li></ul>
+      </div>
+    </div>
+    <div class="wc-footer"><div class="wc-focus">Isabella's Focus: <span>Show everything. Hold nothing back.</span></div><button class="wc-mark-btn" onclick="toggleWeek(11)">Mark Complete</button></div>
+  </div>
+
+  <div class="week-card reveal" id="week-card-12">
+    <div class="wc-header"><div class="wc-meta"><div class="wc-week-num">Isabella Lopez · Week 12</div><div class="wc-title">Graduation</div></div><span class="wc-badge badge-neutral">Complete</span></div>
+    <div class="wc-body">
+      <div class="session-block"><div class="session-header"><div class="session-pip pip-am"></div><span class="session-time-label label-am">Morning Session</span><span class="session-duration">45 min</span></div>
+        <ul class="session-list"><li>Reflection run: 20-min easy jog — think about the 12-week journey with gratitude</li><li>Final fitness retest: time the spider drill, compare to Week 1 — celebrate the number</li><li>Write down 3 bold goals for the next 12 weeks — the programme never really ends</li><li>Foam roller full-body: 15 min — this is care, not just recovery</li></ul>
+      </div>
+      <div class="session-block"><div class="session-header"><div class="session-pip pip-pm"></div><span class="session-time-label label-pm">Evening Session</span><span class="session-duration">60 min</span></div>
+        <ul class="session-list"><li>Celebration match: compete fully, with joy — every point is a gift now</li><li>Serve all three variations in every service game — own the service line</li><li>Execute Isabella's signature shot: the one move that is distinctly hers after 12 weeks</li><li>Final journal entry: "I am Isabella Lopez. I am a tennis player because ___. My next goal is ___."</li><li>End with a quiet moment on the court. Remember Week 1. Know how far you've come.</li></ul>
+      </div>
+    </div>
+    <div class="wc-footer"><div class="wc-focus">Isabella's Focus: <span>This is not the end. This is who she has become.</span></div><button class="wc-mark-btn" onclick="toggleWeek(12)">Mark Complete</button></div>
+  </div>
+
+</div>
+</div>
+
+<!-- ══ WEEKLY SCHEDULE ════════════════════════════ -->
+<section class="section section-white" id="schedule">
+  <div class="schedule-wrap" style="padding-left:0;padding-right:0;">
+    <div style="padding:0 6vw;">
+      <div class="section-eyebrow reveal"><div class="eyebrow-line"></div><span class="eyebrow-text">Every Week · Isabella Lopez</span></div>
+      <h2 class="section-heading reveal">The Week in <em>Structure</em></h2>
+      <p class="section-body reveal">This template repeats across all 12 weeks. The content of each session evolves — the rhythm does not. Consistency of routine is what the brain and body train to.</p>
+    </div>
+    <div class="schedule-table-wrap reveal" style="margin:40px 6vw 0;">
+      <table class="sched-table">
+        <thead><tr><th>Day</th><th>Morning Session</th><th>Evening Session</th><th>Total</th></tr></thead>
+        <tbody>
+          <tr><td class="day-cell">Monday</td><td class="am-cell">Footwork &amp; Agility Ladder — speed foundations</td><td class="pm-cell">Groundstrokes — crosscourt patterns + target cones</td><td>45 + 60 min</td></tr>
+          <tr><td class="day-cell">Tuesday</td><td class="am-cell">Core &amp; shoulder prep — resistance bands + medicine ball</td><td class="pm-cell">Serve clinic — technique, target cones, video review</td><td>45 + 60 min</td></tr>
+          <tr><td class="day-cell">Wednesday</td><td class="am-cell">Sprint intervals + reaction training — timer-based</td><td class="pm-cell">Net game: volleys, overhead, approach sequences</td><td>45 + 60 min</td></tr>
+          <tr><td class="day-cell">Thursday</td><td class="am-cell">Mental training + light jog + visualization</td><td class="pm-cell">Tactical pattern play — point construction drilling</td><td>40 + 60 min</td></tr>
+          <tr><td class="day-cell">Friday</td><td class="am-cell">Full athletic circuit — agility ladder + plyometrics</td><td class="pm-cell">Competitive points — match simulation, full scoring</td><td>50 + 70 min</td></tr>
+          <tr><td class="day-cell">Saturday</td><td class="am-cell">Easy jog or walk — active recovery, foam roller</td><td class="pm-cell">Free play — fun match, enjoy the game fully</td><td>30 + 60 min</td></tr>
+          <tr class="rest-row"><td class="day-cell">Sunday</td><td colspan="2" class="rest-label">Complete Rest — sleep extra, stretch gently, reread the week's journal entries</td><td style="color:var(--rg-clay);font-style:italic;font-weight:400;">Rest</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ══ OFF COURT ══════════════════════════════════ -->
+<section class="section section-cream" id="offcourt">
+  <div style="max-width:1200px;margin:0 auto;">
+    <div class="section-eyebrow reveal"><div class="eyebrow-line"></div><span class="eyebrow-text">The Invisible Training · Isabella Lopez</span></div>
+    <h2 class="section-heading reveal">What Champions Do <em>Off the Court</em></h2>
+    <p class="section-body reveal">The sessions are visible. These habits are invisible — and they are where the real separation happens. Every professional player will tell you the same thing: the court is where you perform what you've already built away from it.</p>
+    <div class="extras-grid">
+      <div class="extra-card reveal"><div class="extra-card-top"><div class="extra-num">01</div><div class="extra-title">Nutrition &amp; Fuel</div></div><ul class="extra-list"><li>Protein breakfast every morning: eggs, Greek yogurt, or nut butter with complex carbohydrate</li><li>Pre-session fuel: banana or dates 30 minutes before court — fast, clean energy</li><li>On-court hydration: water at every changeover — do not wait until thirsty</li><li>Post-session recovery meal within 30 minutes: protein + carbohydrate together</li><li>No refined sugar before sleep — protects growth hormone release during deep sleep</li></ul></div>
+      <div class="extra-card reveal"><div class="extra-card-top"><div class="extra-num">02</div><div class="extra-title">Sleep Protocol</div></div><ul class="extra-list"><li>9 to 10 hours per night — growing athletes require more sleep than adults, not less</li><li>Same bedtime every night including weekends — circadian consistency is performance consistency</li><li>No screens 45 minutes before bed — blue light suppresses melatonin and delays deep sleep</li><li>Cool, dark, quiet room — optimal conditions for growth hormone and cellular repair</li><li>15 to 20-minute afternoon nap on heavy training days — used by Federer, Djokovic, Nadal</li></ul></div>
+      <div class="extra-card reveal"><div class="extra-card-top"><div class="extra-num">03</div><div class="extra-title">Daily Mental Habits</div></div><ul class="extra-list"><li>Visualization: 10 minutes before sleep — see perfect strokes in slow motion, feel the contact</li><li>Training journal: 3 written observations after every session — this becomes a coaching tool over time</li><li>Positive self-talk protocol: never say "I can't" — always "I am learning" or "I am improving"</li><li>Watch professional tennis: 3 times per week — study footwork and court position, not just shots</li><li>Build Isabella's personal mantra — speak it between every single point on court</li></ul></div>
+      <div class="extra-card reveal"><div class="extra-card-top"><div class="extra-num">04</div><div class="extra-title">Injury Prevention</div></div><ul class="extra-list"><li>Never skip warm-up — 70% of junior tennis injuries are entirely preventable with 10 minutes</li><li>Distinguish pain from soreness: muscle soreness continues; joint or tendon pain means stop and rest</li><li>Daily shoulder internal rotation stretch — the single most common cause of career interruption in tennis</li><li>Lateral-support tennis shoes for every session — protect the ankles at this training volume</li><li>Ice pack on shoulders and knees for 10–15 minutes after every intense session</li></ul></div>
+      <div class="extra-card reveal"><div class="extra-card-top"><div class="extra-num">05</div><div class="extra-title">Video &amp; Self-Coaching</div></div><ul class="extra-list"><li>Film serves and groundstrokes once per week using the phone tripod — set up behind the baseline</li><li>Watch the footage immediately after the session while the feelings are still fresh</li><li>Compare to a professional's stroke on the same shot — look for one thing to change</li><li>Keep a video library: one clip per week across 12 weeks becomes a transformation document</li><li>What you feel and what you actually do are almost always completely different — the camera tells the truth</li></ul></div>
+      <div class="extra-card reveal"><div class="extra-card-top"><div class="extra-num">06</div><div class="extra-title">Competition Mindset</div></div><ul class="extra-list"><li>Between-point ritual: same every time — walk slowly, towel off, take one breath, look up</li><li>After an error: two steps, one exhale, reset — never more than 3 seconds of reaction</li><li>Play every point as if it is match point — not with panic, but with full presence</li><li>Lose games graciously and win them quietly — both are part of who Isabella Lopez is becoming</li><li>The opponent is not the enemy — the opponent is the reason the training was worth it</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ CLOSING ════════════════════════════════════ -->
+<section class="closing">
+  <div class="closing-inner">
+    <div class="closing-ornament"><div class="closing-orn-line"></div><div class="closing-orn-diamond"></div><div class="closing-orn-line"></div></div>
+    <p class="closing-quote">"She believed she could, so she did — one morning session, one evening session, one day at a time."</p>
+    <p class="closing-attribution">Written for Isabella Lopez · 12-Week Elite Programme</p>
+    <div class="closing-name-large">Isabella</div>
+    <div class="closing-footer">
+      <div><div class="closing-footer-name">Isabella Lopez</div><div class="closing-footer-tag" style="margin-top:6px;">Elite Junior Development · Age 12</div></div>
+      <div style="text-align:right;"><div class="closing-footer-tag">Clay · Grass · Hard Court · Anywhere on Earth</div><div class="closing-footer-tag" style="margin-top:6px;">12 Weeks · 84 Days · 168 Sessions</div></div>
+    </div>
+  </div>
+</section>
+
+<script>
+// ── NAV: show after scrolling past cover ────────
+const nav = document.getElementById('site-nav');
+const navLinks = document.querySelectorAll('.nav-links a');
+window.addEventListener('scroll', () => {
+  if (window.scrollY > window.innerHeight * 0.6) nav.classList.add('visible');
+  else nav.classList.remove('visible');
+  highlightNav();
+});
+
+function highlightNav() {
+  const sections = ['philosophy','equipment','phase1','phase2','phase3','schedule','offcourt'];
+  let current = '';
+  sections.forEach(id => {
+    const el = document.getElementById(id);
+    if (el && window.scrollY >= el.offsetTop - 100) current = id;
+  });
+  navLinks.forEach(a => {
+    a.classList.toggle('active', a.getAttribute('href') === '#' + current);
+  });
+}
+
+// ── MOBILE NAV ──────────────────────────────────
+function toggleMobileNav() {
+  document.getElementById('nav-links').classList.toggle('mobile-open');
+}
+
+// ── TRACKER PANEL ───────────────────────────────
+const STORAGE_KEY = 'isabella_progress';
+let completed = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+
+function toggleTracker() {
+  document.getElementById('tracker-panel').classList.toggle('open');
+}
+
+function toggleWeek(n) {
+  const idx = completed.indexOf(n);
+  if (idx === -1) completed.push(n);
+  else completed.splice(idx, 1);
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(completed));
+  renderTracker();
+}
+
+function renderTracker() {
+  for (let i = 1; i <= 12; i++) {
+    const done = completed.includes(i);
+    // Tracker panel rows
+    const row = document.querySelector(`.tracker-week-row[data-week="${i}"]`);
+    const check = document.getElementById(`tc-${i}`);
+    if (row) row.classList.toggle('done', done);
+    if (check) check.innerHTML = done ? '✓' : '';
+    // Week cards on page
+    const card = document.getElementById(`week-card-${i}`);
+    if (card) {
+      card.classList.toggle('completed', done);
+      const btn = card.querySelector('.wc-mark-btn');
+      if (btn) btn.textContent = done ? '✓ Completed' : 'Mark Complete';
+      let badge = card.querySelector('.week-complete-badge');
+      if (done && !badge) {
+        badge = document.createElement('div');
+        badge.className = 'week-complete-badge';
+        badge.textContent = '✓ Done';
+        card.appendChild(badge);
+      } else if (!done && badge) {
+        badge.remove();
+      }
+    }
+  }
+  const pct = Math.round((completed.length / 12) * 100);
+  document.getElementById('progress-bar').style.width = pct + '%';
+  document.getElementById('progress-label').textContent = completed.length + ' of 12 weeks complete · ' + pct + '%';
+}
+
+function resetTracker() {
+  if (confirm('Reset all of Isabella\'s progress?')) {
+    completed = [];
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(completed));
+    renderTracker();
+  }
+}
+
+renderTracker();
+
+// ── SCROLL REVEAL ───────────────────────────────
+const revealEls = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } });
+}, { threshold: 0.08 });
+revealEls.forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
